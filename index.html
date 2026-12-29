@@ -102,12 +102,19 @@ const WA="15551234567"; // número temporal: reemplazar por el WhatsApp real de 
 const CLAVE_MAYORISTA="versatex2026";
 let modo="detalle", cat="Todos", carrito={};
 const productos=[
-{n:"Samsung Galaxy Serie S",c:"Teléfonos",e:"📱",p:null,cred:1,col:"Negro · Gris · Blanco"},
-{n:"Samsung Galaxy Serie A",c:"Teléfonos",e:"📱",p:null,cred:1,col:"Negro · Azul · Verde"},
-{n:"Samsung Económicos",c:"Teléfonos",e:"📱",p:null,cred:1,col:"Varios colores"},
-{n:"iPhone Pro",c:"Teléfonos",e:"🍎",p:null,cred:1,col:"Titanio · Negro · Blanco"},
-{n:"iPhone Serie Principal",c:"Teléfonos",e:"🍎",p:null,cred:1,col:"Varios colores"},
-{n:"iPhone Accesible",c:"Teléfonos",e:"🍎",p:null,cred:1,col:"Varios colores"},
+{n:"Samsung Galaxy S24 Ultra 256GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Titanio · Negro",spec:"Pantalla 6.8\" · Cámara 200MP · S Pen"},
+{n:"Samsung Galaxy S24 128GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Negro · Gris",spec:"Pantalla 6.2\" · Cámara 50MP"},
+{n:"Samsung Galaxy A55 5G 256GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Azul · Negro",spec:"Pantalla 6.6\" · 8GB RAM"},
+{n:"Samsung Galaxy A35 5G 128GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Azul · Lila",spec:"Pantalla 6.6\" · Cámara 50MP"},
+{n:"Samsung Galaxy A25 5G 128GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Negro · Azul",spec:"Pantalla 6.5\" · 120Hz"},
+{n:"Samsung Galaxy A15 128GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Negro · Azul",spec:"Pantalla 6.5\" · Cámara 50MP"},
+{n:"Samsung Galaxy A05 64GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Negro · Verde",spec:"Pantalla 6.7\" · Batería 5000mAh"},
+{n:"Samsung Galaxy A06 128GB",c:"Samsung",e:"📱",p:null,cred:1,col:"Negro · Dorado",spec:"Pantalla 6.7\" · Cámara 50MP"},
+{n:"iPhone 16 Pro Max 256GB",c:"iPhone",e:"🍎",p:null,cred:1,col:"Titanio · Negro",spec:"Pantalla 6.9\" · Cámara 48MP"},
+{n:"iPhone 16 128GB",c:"iPhone",e:"🍎",p:null,cred:1,col:"Negro · Blanco · Azul",spec:"Pantalla 6.1\" · Cámara 48MP"},
+{n:"iPhone 15 128GB",c:"iPhone",e:"🍎",p:null,cred:1,col:"Negro · Azul · Rosa",spec:"Pantalla 6.1\" · Dynamic Island"},
+{n:"iPhone 13 128GB",c:"iPhone",e:"🍎",p:null,cred:1,col:"Medianoche · Blanco",spec:"Pantalla 6.1\" · Cámara dual"},
+{n:"iPhone 11 64GB",c:"iPhone",e:"🍎",p:null,cred:1,col:"Negro · Blanco",spec:"Pantalla 6.1\" · Cámara dual"},
 {n:"Covers Defender",c:"Accesorios",e:"🛡️",p:null,col:"Samsung · iPhone"},
 {n:"Vidrios templados Privacy",c:"Accesorios",e:"🔒",p:null,col:"Todos los modelos"},
 {n:"Audífonos",c:"Accesorios",e:"🎧",p:null,col:"Bluetooth · Cable"},
@@ -124,7 +131,7 @@ function chips(){document.getElementById('chips').innerHTML=cats.map(c=>`<button
 function render(){chips();const q=document.getElementById('buscar').value.toLowerCase();let lista=productos.filter(p=>(cat==='Todos'||p.c===cat)&&p.n.toLowerCase().includes(q));
 const o=document.getElementById('orden').value;if(o)lista.sort((a,b)=>o==='menor'?(a.p||9e9)-(b.p||9e9):(b.p||0)-(a.p||0));
 document.getElementById('contador').textContent=lista.length+" productos disponibles"+(modo==='mayorista'?" · precios mayoristas":"");
-document.getElementById('grid').innerHTML=lista.map(p=>{const i=productos.indexOf(p),n=carrito[i]||0;return `<div class="card"><div class="foto">${p.e}</div><h3>${p.n}</h3><span class="tag">✨ Nuevo</span>${p.cred?'<span class="cred">💳 Disponible para crédito</span>':''}<div class="precio">${p.p?'L. '+p.p.toLocaleString():(modo==='mayorista'?'Precio mayorista: consultar':'Consultar precio')}</div><div class="colores">🎨 ${p.col}</div><button class="add ${n?'en':''}" onclick="agregar(${i})">${n?n+' agregado · Editar':'+ Agregar'}</button></div>`}).join('')||'<p>No encontramos eso. Pregúntale a Tony Star 🤖</p>';
+document.getElementById('grid').innerHTML=lista.map(p=>{const i=productos.indexOf(p),n=carrito[i]||0;return `<div class="card"><div class="foto">${p.e}</div><h3>${p.n}</h3><span class="tag">✨ Nuevo</span>${p.cred?'<span class="cred">💳 Disponible para crédito</span>':''}<div class="precio">${p.p?'L. '+p.p.toLocaleString():(modo==='mayorista'?'Precio mayorista: consultar':'Consultar precio')}</div><div class="colores">${p.spec?p.spec+"<br>":""}🎨 ${p.col}</div><button class="add ${n?'en':''}" onclick="agregar(${i})">${n?n+' agregado · Editar':'+ Agregar'}</button></div>`}).join('')||'<p>No encontramos eso. Pregúntale a Tony Star 🤖</p>';
 actualizarBarra()}
 function agregar(i){carrito[i]=(carrito[i]||0)+1;render()}
 function totalItems(){return Object.values(carrito).reduce((a,b)=>a+b,0)}
