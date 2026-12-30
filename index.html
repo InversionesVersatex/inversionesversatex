@@ -100,13 +100,14 @@ footer{text-align:center;color:var(--mut);padding:28px 16px 110px}
 </div>
 <h2 style="color:#0f4fb8;font-size:clamp(1.6rem,6vw,2.4rem);margin:40px 0 10px">Solicitar tu crédito es muy fácil</h2>
 <div style="max-width:640px;margin:auto;display:grid;gap:26px">
-<div><div style="font-size:3.4rem;font-weight:900;color:#0f4fb8;text-shadow:0 8px 24px rgba(15,79,184,.35)">+18</div><b style="color:#0f4fb8">Ser mayor de edad</b><p>Solo debes ser mayor de edad y tener DNI vigente.</p></div>
-<div><div style="font-size:3rem">📍</div><b style="color:#0f4fb8">Solicitud</b><p>Solicítalo en Inversiones VERSATEX, Catacamas, Olancho.</p></div>
-<div><div style="font-size:3rem">✅</div><b style="color:#0f4fb8">Estrena</b><p>Paga una mínima cuota inicial, estrena al instante y paga a cuotas.</p></div>
+<div><div class="oro" style="font-size:4.2rem">+18</div><b style="color:#0f4fb8">Ser mayor de edad</b><p>Solo debes ser mayor de edad y tener DNI vigente.</p></div>
+<div><div class="oro" style="font-size:4rem">📍</div><b style="color:#0f4fb8">Solicitud</b><p>Solicítalo en Inversiones VERSATEX, Catacamas, Olancho, o diligencia el formulario web.</p></div>
+<div><div class="oro" style="font-size:4rem">✔</div><b style="color:#0f4fb8">Estrena</b><p>Paga una mínima cuota inicial, estrena al instante y paga a cuotas.</p></div>
 </div></section>
-<style>.kcard{background:linear-gradient(160deg,#e40046,#b80038);color:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 16px 34px rgba(228,0,70,.25)}.kcard h3{margin:0 0 10px;font-size:1.45rem}.kcard p{margin:0;line-height:1.55}</style>
+<style>.kcard{background:linear-gradient(160deg,#e40046,#b80038);color:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 16px 34px rgba(228,0,70,.25)}.kcard h3{margin:0 0 10px;font-size:1.45rem}.kcard p{margin:0;line-height:1.55}.oro{font-weight:900;background:linear-gradient(180deg,#fff3b0,#f5c542 35%,#b8860b 65%,#ffe98a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 18px rgba(184,134,11,.45))}
+</style>
 <script>
-const frases=['Estrena YA y paga a tu ritmo','Compra YA con KrediYA','Solo con tu DNI','Samsung al crédito, disponibles hoy'];
+const frases=['Estrena YA y paga a tu ritmo','Compra YA con KrediYA','Solo con tu DNI','Teléfonos al crédito'];
 let fi=0,ci=0,borrando=false;const tp=document.getElementById('tipea');
 (function tipear(){const f=frases[fi];tp.textContent=f.slice(0,ci);let t=borrando?38:78;if(!borrando&&ci===f.length){t=1500;borrando=true}else if(borrando&&ci===0){borrando=false;fi=(fi+1)%frases.length;t=350}ci+=borrando?-1:1;setTimeout(tipear,t)})();
 </script>
