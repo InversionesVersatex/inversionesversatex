@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--mut);padding:28px 16px 110px}
 #msgs{height:260px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
 .msg{padding:10px 12px;border-radius:14px;max-width:88%;line-height:1.4} .msg.tony{background:#e8efff;color:#14213d} .msg.yo{background:#dcfce7;color:#14532d;align-self:flex-end}
 #tonyForm{display:flex;gap:8px;padding:12px} #tonyForm input{flex:1;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1} #tonyForm button{background:#1663ff;color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:900}
-</style><style>.foto{perspective:700px}.foto img{transition:transform .2s}.foto.girando img{animation:giro2 1.6s ease-in-out}@keyframes giro2{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}</style></head><body>
+</style></head><body>
 
 <div id="intro" style="position:fixed;inset:0;z-index:100;background:#000;transition:opacity .6s">
 <video src="intro-versatex-6s.mp4" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
@@ -186,7 +186,7 @@ function chips(){document.getElementById('chips').innerHTML=cats.map(c=>`<button
 function render(){chips();const q=document.getElementById('buscar').value.toLowerCase();let lista=productos.filter(p=>(cat==='Todos'||p.c===cat)&&p.n.toLowerCase().includes(q));
 const o=document.getElementById('orden').value;if(o)lista.sort((a,b)=>o==='menor'?(a.p||9e9)-(b.p||9e9):(b.p||0)-(a.p||0));
 document.getElementById('contador').textContent=lista.length+" productos disponibles"+(modo==='mayorista'?" · precios mayoristas":"");
-document.getElementById('grid').innerHTML=lista.map(p=>{const i=productos.indexOf(p),n=carrito[i]||0;return `<div class="card"><div class="foto" onclick="this.classList.remove('girando');void this.offsetWidth;this.classList.add('girando')">${p.img?`<img src="${p.img}" alt="${p.n}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:p.e}</div><h3>${p.n}</h3><span class="tag">✨ Nuevo</span>${p.cred?'<span class="cred">💳 Disponible para crédito</span>':''}<div class="precio">${p.p?'L. '+p.p.toLocaleString():(modo==='mayorista'?'Precio mayorista: consultar':'Consultar precio')}</div><div class="colores">${p.spec?p.spec+"<br>":""}🎨 ${p.col}</div><button class="add ${n?'en':''}" onclick="agregar(${i})">${n?n+' agregado · Editar':'+ Agregar'}</button></div>`}).join('')||'<p>No encontramos eso. Pregúntale a Tony Star 🤖</p>';
+document.getElementById('grid').innerHTML=lista.map(p=>{const i=productos.indexOf(p),n=carrito[i]||0;return `<div class="card"><div class="foto" onclick="abrirVisor(${i})">${p.img?`<img src="${p.img}" alt="${p.n}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:p.e}</div><h3>${p.n}</h3><span class="tag">✨ Nuevo</span>${p.cred?'<span class="cred">💳 Disponible para crédito</span>':''}<div class="precio">${p.p?'L. '+p.p.toLocaleString():(modo==='mayorista'?'Precio mayorista: consultar':'Consultar precio')}</div><div class="colores">${p.spec?p.spec+"<br>":""}🎨 ${p.col}</div><button class="add ${n?'en':''}" onclick="agregar(${i})">${n?n+' agregado · Editar':'+ Agregar'}</button></div>`}).join('')||'<p>No encontramos eso. Pregúntale a Tony Star 🤖</p>';
 actualizarBarra()}
 function agregar(i){carrito[i]=(carrito[i]||0)+1;render()}
 function totalItems(){return Object.values(carrito).reduce((a,b)=>a+b,0)}
@@ -229,4 +229,26 @@ else if(s.includes('ubicación')||s.includes('ubicacion')||s.includes('donde')||
 else if(s.includes('hola'))r='¡Hola! 👋 Soy Tony Star. ¿Buscas un Samsung, un iPhone o accesorios?';
 setTimeout(()=>decir('tony',r),350);return false}
 render();
-</script></body></html>
+</script>
+<style>
+#visor{position:fixed;inset:0;background:rgba(5,10,25,.92);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#visor.abierto{display:flex}
+#visor .caja{perspective:900px;width:min(88vw,520px)}
+#visor img{width:100%;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#visor.girando img{animation:giro360 2.8s ease-in-out}
+@keyframes giro360{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+#visor h3{color:#fff;margin:16px 0 4px;font-size:22px}
+#visor p{color:#cbd5e1;margin:0}
+#visor .cerrar{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px}
+.foto{cursor:pointer}
+</style>
+<div id="visor" onclick="if(event.target===this)cerrarVisor()">
+<button class="cerrar" onclick="cerrarVisor()">✕</button>
+<div class="caja"><img id="visorImg" alt=""></div>
+<h3 id="visorNom"></h3><p id="visorSpec"></p>
+</div>
+<script>
+function abrirVisor(i){const p=productos[i];if(!p.img)return;const v=document.getElementById('visor');document.getElementById('visorImg').src=p.img;document.getElementById('visorNom').textContent=p.n;document.getElementById('visorSpec').textContent=(p.spec||'')+(p.col?' · '+p.col:'');v.classList.add('abierto');v.classList.remove('girando');void v.offsetWidth;v.classList.add('girando')}
+function cerrarVisor(){document.getElementById('visor').classList.remove('abierto','girando')}
+</script>
+</body></html>
